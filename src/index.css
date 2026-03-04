@@ -1,0 +1,214 @@
+/* ===== 全域重置 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #8e9be5;
+  color: #eaeaea;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== 遊戲主容器 ===== */
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ===== 標題 ===== */
+.game-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #e94560;
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+}
+
+/* ===== 狀態訊息 ===== */
+.game-status {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #a8dadc;
+  min-height: 1.75rem;
+  text-align: center;
+}
+
+.game-status.winner {
+  color: #f4d03f;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(244, 208, 63, 0.6);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* ===== 九宮格棋盤 ===== */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0;
+  border: 3px solid #e94560;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
+}
+
+/* ===== 每個格子 ===== */
+.cell {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: #16213e;
+  border: 1px solid #0f3460;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.cell:hover:not(.taken) {
+  background-color: #0f3460;
+}
+
+.cell:active:not(.taken) {
+  transform: scale(0.95);
+}
+
+/* 格子已被選取時，禁止滑鼠互動 */
+.cell.taken {
+  cursor: default;
+}
+
+/* ===== 圈圈 (O) ===== */
+.cell.o {
+  color: #a8dadc;
+  text-shadow: 0 0 15px rgba(168, 218, 220, 0.7);
+}
+
+/* ===== 叉叉 (X) ===== */
+.cell.x {
+  color: #e94560;
+  text-shadow: 0 0 15px rgba(233, 69, 96, 0.7);
+}
+
+/* ===== 獲勝格子的高亮效果 ===== */
+.cell.winning {
+  background-color: #0f3460;
+  animation: winning-flash 0.8s ease-in-out infinite alternate;
+}
+
+/* ===== 按鈕區塊 ===== */
+.game-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ===== 重新開始按鈕 ===== */
+.btn-restart {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid #e94560;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #e94560;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-restart:hover {
+  background-color: #e94560;
+  color: #1a1a2e;
+  box-shadow: 0 0 15px rgba(233, 69, 96, 0.5);
+}
+
+.btn-restart:active {
+  transform: scale(0.97);
+}
+
+/* ===== 計分板 ===== */
+.scoreboard {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.score-label {
+  font-size: 0.85rem;
+  color: #8899aa;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.score-item.player-x .score-value {
+  color: #e94560;
+}
+
+.score-item.player-o .score-value {
+  color: #a8dadc;
+}
+
+.score-item.draw .score-value {
+  color: #f4d03f;
+}
+
+.score-divider {
+  font-size: 1.5rem;
+  color: #8899aa;
+}
+
+/* ===== 動畫 ===== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes winning-flash {
+  from { background-color: #0f3460; }
+  to { background-color: #1a3a6e; }
+}
+
+/* ===== 響應式設計 ===== */
+@media (max-width: 480px) {
+  .game-title {
+    font-size: 1.8rem;
+  }
+
+  .cell {
+    width: 90px;
+    height: 90px;
+    font-size: 2.5rem;
+  }
+
+  .scoreboard {
+    gap: 1rem;
+  }
+}
