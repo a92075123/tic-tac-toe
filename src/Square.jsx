@@ -1,8 +1,9 @@
 //方塊
 export default function Square({value,onSquareClick}) {
+
  return (
      <>
-       <button className="cell x" onClick={onSquareClick}>{value}</button>
+       <button className={`cell ${value ? value.toLowerCase():""}` } onClick={onSquareClick}>{value}</button>
      </>
  )
 }
